@@ -87,6 +87,31 @@ export function SiteFooter() {
               </ul>
             </div>
           </div>
+
+          <div className="footer-col w-full max-w-xs sm:w-64">
+            <p className="font-sans text-[0.65rem] font-medium uppercase tracking-[0.24em] text-paper/40">
+              {footer.map.title}
+            </p>
+            <a
+              href={footer.map.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 block overflow-hidden rounded-md border border-paper/10 transition-opacity duration-300 hover:opacity-80"
+            >
+              <iframe
+                src={footer.map.embedSrc}
+                title="Wat Sang location on Google Maps"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-40 w-full"
+                style={{
+                  border: 0,
+                  pointerEvents: "none",
+                  filter: "invert(90%) hue-rotate(180deg) brightness(0.9) contrast(1.1)",
+                }}
+              />
+            </a>
+          </div>
         </div>
 
         <div className="footer-col mt-16 flex flex-col gap-4 border-t border-paper/10 pt-8 text-[0.65rem] uppercase tracking-[0.24em] text-paper/30 sm:flex-row sm:items-center sm:justify-between">

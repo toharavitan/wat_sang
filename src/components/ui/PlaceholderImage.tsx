@@ -30,7 +30,11 @@ interface PlaceholderImageProps {
 const TONES = {
   panel: "bg-panel",
   wood: "bg-wood",
-  charcoal: "bg-charcoal-soft",
+  // Exact token match to `bg-charcoal`, not a near-miss shade — this tone
+  // is used where a frame sits directly against a `bg-charcoal` section
+  // (the hero), so any gap between photo and fallback must be truly
+  // invisible, not just close.
+  charcoal: "bg-charcoal",
 } as const;
 
 /**
@@ -51,9 +55,16 @@ export function PlaceholderImage({
 }: PlaceholderImageProps) {
   const reducedMotion = useReducedMotion();
   const alt = label.replace(/^\[|\]$/g, "");
+  // `relative` and `absolute` are both Tailwind position utilities, so mixing
+  // them in one class string doesn't resolve by source order — Tailwind's
+  // fixed utility ordering picks a winner regardless of which one we (or a
+  // caller) wrote last, and it isn't necessarily `absolute`. Callers like the
+  // hero pass `absolute inset-0` to make this a full-bleed backdrop; drop the
+  // default `relative` in that case so the caller's positioning always wins.
+  const position = /\b(absolute|fixed|sticky)\b/.test(className) ? "" : "relative";
 
   return (
-    <div className={`placeholder-frame relative w-full overflow-hidden ${aspect} ${TONES[tone]} ${className}`}>
+    <div className={`placeholder-frame ${position} w-full overflow-hidden ${aspect} ${TONES[tone]} ${className}`}>
       {videoSrc ? (
         <div className={`media-canvas absolute inset-0 ${canvasClassName}`}>
           {/* Reduced motion: never autoplay — the poster frame stands in as a still. */}

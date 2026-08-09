@@ -9,6 +9,7 @@ export const links = {
   reservation:
     "https://tabitisrael.co.il/%D7%94%D7%96%D7%9E%D7%A0%D7%AA-%D7%9E%D7%A7%D7%95%D7%9D/create-reservation?step=search&orgId=64f6b3770bf4494b6f2a5676&locale=he-IL&source=website&type=future_reservation",
   facebook: "https://www.facebook.com/WatSangTLV",
+  instagram: "https://www.instagram.com/wat_sang/",
   phone: "077-980-0443",
   phoneHref: "tel:+972779800443",
   whatsapp: "https://wa.me/972779800443?text=" + encodeURIComponent("Hi! I'd like to ask about Wat Sang."),
@@ -19,6 +20,7 @@ export const links = {
 /** Real client photography/video — see /client-content. */
 export const media = {
   logo: "/client-content/logo-mark-dark.png",
+  sakura: "/client-content/sakura.png",
   sashimiPlatter: "/client-content/sashimi-platter.jpg",
   platterBronzeRose: "/client-content/platter-bronze-rose.jpg",
   platterComposition: "/client-content/platter-composition.jpg",
@@ -29,6 +31,7 @@ export const media = {
   rollHero: "/client-content/sushii.jpg",
   restaurantInterior: "/client-content/restaurant-interior.avif",
   restaurantGuests: "/client-content/restaurant-guests.jpg",
+  doorway: "/client-content/doorway.jpg",
   chefPrepVideo: "/client-content/chef-prep.mp4",
   chefPrepStill: "/client-content/chef-prep-still.jpg",
   chefPortrait: "/client-content/chef-portrait.jpg",
@@ -168,7 +171,7 @@ export const craft = {
       image: "[Fresh Fish Closeup]",
       video: undefined as string | undefined,
       poster: undefined as string | undefined,
-      src: media.nigiriChutoro as string | undefined,
+      src: media.dragonRollPlated as string | undefined,
       aspect: "aspect-[4/5]",
     },
   ],
@@ -271,7 +274,7 @@ export const atmosphere = {
     { label: "[Restaurant Interior]", aspect: "aspect-[3/4]", speed: 0.12, src: media.restaurantInterior as string | undefined },
     { label: "[Guests Dining]", aspect: "aspect-[4/3]", speed: 0.22, src: media.restaurantGuests as string | undefined },
     { label: "[Japanese Details]", aspect: "aspect-square", speed: 0.16, src: media.rollMacro as string | undefined },
-    { label: "[Cocktail Photography]", aspect: "aspect-[3/4]", speed: 0.28, src: undefined as string | undefined },
+    { label: "[Cocktail Photography]", aspect: "aspect-[3/4]", speed: 0.28, src: media.cocktailSingle as string | undefined },
   ],
   cta: "View Full Gallery",
 } as const;
@@ -284,7 +287,7 @@ export const gallery = {
   categories: ["All", "Interior", "Dishes", "Details", "Guests & Bar"] as const,
   images: [
     { label: "[Restaurant Interior]", aspect: "aspect-[4/5]", category: "Interior", src: media.restaurantInterior as string | undefined },
-    { label: "[Entrance Doorway]", aspect: "aspect-[3/4]", category: "Interior", src: undefined as string | undefined },
+    { label: "[Entrance Doorway]", aspect: "aspect-[3/4]", category: "Interior", src: media.doorway as string | undefined },
     { label: "[Private Dining Room]", aspect: "aspect-[4/3]", category: "Interior", src: undefined as string | undefined },
     { label: "[Bar Counter]", aspect: "aspect-square", category: "Interior", src: undefined as string | undefined },
     { label: "[Signature Rolls]", aspect: "aspect-[4/5]", category: "Dishes", src: media.signatureRoll as string | undefined },
@@ -423,11 +426,13 @@ export const reservation = {
   src: media.hamachiRosette,
 } as const;
 
+const footerAddress = "הרכבת 12, תל אביב-יפו";
+
 export const footer = {
   tagline: "Japanese precision. Tel Aviv energy.",
   location: {
     title: "Location",
-    lines: ["12 Rothschild Blvd", "Tel Aviv-Yafo, Israel"],
+    lines: ["הרכבת 12", "תל אביב-יפו"],
   },
   hours: {
     title: "Hours",
@@ -438,9 +443,15 @@ export const footer = {
     links: [
       { label: "Reserve", href: links.reservation },
       { label: "Gallery", href: "/gallery" },
+      { label: "Instagram", href: links.instagram },
       { label: "Facebook", href: links.facebook },
       { label: links.phone, href: links.phoneHref },
       { label: "Contact", href: "mailto:hello@watsang.co.il" },
     ],
+  },
+  map: {
+    title: "Find Us",
+    embedSrc: `https://www.google.com/maps?q=${encodeURIComponent(footerAddress)}&output=embed`,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footerAddress)}`,
   },
 } as const;

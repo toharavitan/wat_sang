@@ -6,7 +6,6 @@ import { Hero } from "@/components/sections/Hero";
 import { MenuPreview } from "@/components/sections/MenuPreview";
 import { NigiriShowcase } from "@/components/sections/NigiriShowcase";
 import { ReservationCTA } from "@/components/sections/ReservationCTA";
-import { Signature } from "@/components/sections/Signature";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { HashScrollHandler } from "@/components/ui/HashScrollHandler";
@@ -22,7 +21,6 @@ export default function Home() {
       <main>
         <Hero />
         <Craft />
-        <Signature />
         <NigiriShowcase />
         <Experience />
         <ChefStory />
