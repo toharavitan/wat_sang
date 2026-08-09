@@ -1,0 +1,84 @@
+{
+  "name": "seg_engine",
+  "version": "0.1.0",
+  "description": "Generic visual segmentation and interactive-image engine: masks + interaction layer over the original photograph, never extracted assets.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "seg-engine": "./dist/cli.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./adapters/motion-engine": {
+      "types": "./dist/adapters/motion-engine.d.ts",
+      "import": "./dist/adapters/motion-engine.js",
+      "require": "./dist/adapters/motion-engine.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "editor": "npm run dev --workspace apps/editor",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "@leadstrikes/motion-engine": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "@leadstrikes/motion-engine": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "image-size": "^2.0.2"
+  },
+  "devDependencies": {
+    "@gsap/react": "^2.1.2",
+    "@leadstrikes/motion-engine": "file:../leadstrikes-motion-engine",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "gsap": "^3.15.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

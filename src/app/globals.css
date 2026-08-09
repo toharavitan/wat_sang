@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+  Wat Sang palette: warm near-black rather than true ink (reads as lacquer,
+  not a screen), one muted gold used sparingly as the only metallic note, and
+  a single desaturated red reserved for the smallest accents (a hairline, a
+  single character) so it never competes with photography.
+*/
+@theme inline {
+  --color-charcoal: #14100c;
+  --color-charcoal-soft: #1c1712;
+  --color-panel: #221b15;
+  --color-line: #33291f;
+
+  --color-paper: #f2ead9;
+  --color-paper-dim: #b9ab97;
+  --color-mute: #8c7e6d;
+
+  --color-gold: #b6935a;
+  --color-gold-dim: #7c6238;
+  --color-wood: #4a3626;
+  --color-red: #7a2e22;
+
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  --font-jp: var(--font-noto-serif-jp);
+
+  --text-display: clamp(3rem, 8.5vw, 7.75rem);
+  --text-headline: clamp(2.1rem, 5vw, 4rem);
+  --text-title: clamp(1.4rem, 2.4vw, 2rem);
+  --text-lead: clamp(1.05rem, 1.3vw, 1.25rem);
+}
+
+:root {
+  --background: var(--color-charcoal);
+  --foreground: var(--color-paper);
+}
+
+html {
+  /* Lenis owns scrolling; native smooth-behaviour double-eases anchor jumps. */
+  scroll-behavior: auto;
+  background-color: var(--color-charcoal);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+/*
+  The sushi scroll indicator (`SushiScrollbar`) is the visual scrollbar now —
+  the native one is hidden so it doesn't compete with it. Scrolling itself
+  (native + Lenis) is untouched; only the browser's own thumb/track is
+  suppressed.
+*/
+html {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+  Reveal primitives set autoAlpha, which only takes effect once GSAP runs. On
+  a slow first paint the un-animated content would flash at full opacity
+  first, so entrance targets start hidden and are handed to the engine.
+  Guarded by .js so content can never be stranded hidden if the bundle fails.
+*/
+.js [data-reveal] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    visibility: visible;
+  }
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-paper) 12%, transparent);
+}
+
+/* One fixed grain field over the whole page — the difference between a flat
+   digital surface and something with the weight of paper and lacquer. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Placeholder photography frame — every future image lands inside one of
+   these with zero layout change. Diagonal weave stands in for texture
+   without reading as a broken image. */
+.placeholder-frame {
+  background-color: var(--color-panel);
+}
+
+.placeholder-canvas {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-paper) 5%, transparent) 0px,
+    color-mix(in srgb, var(--color-paper) 5%, transparent) 1px,
+    transparent 1px,
+    transparent 13px
+  );
+}
+
+.placeholder-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 10%, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* A slow, warm breathing glow — reserved for the one portrait on the site. */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px 0px color-mix(in srgb, var(--color-gold) 12%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 22px 3px color-mix(in srgb, var(--color-gold) 18%, transparent);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-pulse {
+    animation: none;
+    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-gold) 14%, transparent);
+  }
+}
