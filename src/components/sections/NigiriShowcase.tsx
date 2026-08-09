@@ -173,19 +173,29 @@ function NigiriPopup({
       aria-hidden
       className="pointer-events-none absolute z-10"
       style={{
-        left: `${(object?.center.x ?? 0) * 100}%`,
+        // Bounding-box midpoint, not the polygon centroid (`object.center`) —
+        // the centroid skews toward whichever side of a piece has more
+        // visual mass (e.g. a topping piled on one edge), which reads as the
+        // popup sitting off-center from the piece it describes.
+        left: `${((object?.bounds.x ?? 0) + (object?.bounds.width ?? 0) / 2) * 100}%`,
         top: `${(object?.bounds.y ?? 0) * 100}%`,
         transform: "translate(calc(-50% + var(--edge-offset, 0px)), calc(-100% - 90px))",
       }}
     >
       <div
         ref={innerRef}
-        className="w-60 origin-bottom overflow-hidden rounded-xl border border-paper/15 bg-charcoal opacity-0 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+        className="w-72 origin-bottom overflow-hidden rounded-xl border border-paper/15 bg-charcoal opacity-0 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
       >
-        <PlaceholderImage label={title ? `[${title} Nigiri]` : "[Nigiri]"} src={src} aspect="aspect-[4/3]" tone="panel" />
-        <div className="px-4 py-3.5">
-          <p className="font-display text-lg font-medium leading-tight text-paper">{title}</p>
-          <p className="mt-1 font-sans text-[0.65rem] font-medium uppercase tracking-[0.16em] text-paper/60">
+        <PlaceholderImage
+          label={title ? `[${title} Nigiri]` : "[Nigiri]"}
+          src={src}
+          aspect="aspect-[4/3]"
+          tone="panel"
+          imageClassName="object-bottom"
+        />
+        <div className="px-4 py-2.5">
+          <p className="font-display text-xl font-medium leading-tight text-paper">{title}</p>
+          <p className="mt-1 font-sans text-xs font-medium uppercase tracking-[0.16em] text-paper/60">
             {subtitle}
           </p>
         </div>

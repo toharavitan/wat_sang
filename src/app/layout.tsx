@@ -30,6 +30,7 @@ const notoSerifJP = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://watsang.co.il"),
   title: {
     default: site.fullName,
     template: `%s — ${site.name}`,

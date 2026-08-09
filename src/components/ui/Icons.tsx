@@ -66,11 +66,36 @@ export function IconLeaf({ className = "" }: IconProps) {
   );
 }
 
+export function IconInstagram({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${shared} ${className}`} aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconFacebook({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${shared} ${className}`} aria-hidden>
+      <path
+        d="M14.5 21v-7.6h2.6l.4-3H14.5V8.4c0-.87.24-1.46 1.5-1.46h1.6V4.28C17.3 4.19 16.34 4 15.22 4 12.87 4 11.26 5.43 11.26 8.1v2.3H8.65v3h2.61V21h3.24Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export const ICONS = {
   wave: IconWave,
   knife: IconKnife,
   grain: IconGrain,
   leaf: IconLeaf,
+  instagram: IconInstagram,
+  facebook: IconFacebook,
 } as const;
 
 export type IconName = keyof typeof ICONS;

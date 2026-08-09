@@ -81,7 +81,7 @@ export function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        menuOpen ? "bg-charcoal" : scrolled ? "bg-charcoal/85 backdrop-blur-sm" : "bg-transparent"
+        menuOpen || scrolled ? "bg-charcoal" : "bg-transparent"
       }`}
     >
       <Container width="wide">

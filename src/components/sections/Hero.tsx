@@ -94,7 +94,6 @@ export function Hero() {
     >
       <PlaceholderImage
         label={hero.image}
-        src={hero.src}
         priority
         aspect="aspect-auto"
         tone="charcoal"

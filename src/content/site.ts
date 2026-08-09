@@ -20,6 +20,7 @@ export const links = {
 /** Real client photography/video — see /client-content. */
 export const media = {
   logo: "/client-content/logo-mark-dark.png",
+  logoLight: "/client-content/logo-mark-light.avif",
   sakura: "/client-content/sakura.png",
   sashimiPlatter: "/client-content/sashimi-platter.jpg",
   platterBronzeRose: "/client-content/platter-bronze-rose.jpg",
@@ -443,8 +444,8 @@ export const footer = {
     links: [
       { label: "Reserve", href: links.reservation },
       { label: "Gallery", href: "/gallery" },
-      { label: "Instagram", href: links.instagram },
-      { label: "Facebook", href: links.facebook },
+      { label: "Instagram", href: links.instagram, icon: "instagram" },
+      { label: "Facebook", href: links.facebook, icon: "facebook" },
       { label: links.phone, href: links.phoneHref },
       { label: "Contact", href: "mailto:hello@watsang.co.il" },
     ],

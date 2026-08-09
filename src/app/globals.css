@@ -40,6 +40,10 @@ html {
   /* Lenis owns scrolling; native smooth-behaviour double-eases anchor jumps. */
   scroll-behavior: auto;
   background-color: var(--color-charcoal);
+  /* iOS Safari scrolls `html`, not `body` — `body`'s own overflow-x: hidden
+     below doesn't stop horizontal rubber-banding there if anything (even a
+     transient GSAP transform) exceeds viewport width. Both need the rule. */
+  overflow-x: hidden;
 }
 
 body {
